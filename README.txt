@@ -1,19 +1,22 @@
-MiniTube - Simple YouTube-style clone
-Files:
-- index.html : main page with search, dark mode, upload modal and video grid
-- watch.html : watch page with player and up-next list
-- upload.html : simple upload fallback page
-- styles.css : styles
-- app.js : application logic (localStorage + uploads + sample videos)
+Miracle Market Place - Fullstack (Node.js + Express + MongoDB)
 
-How to use:
-1. Download and unzip.
-2. Open index.html in your browser.
-3. Use 'Upload' to add a local video file (the file will be available via an object URL in your browser only).
-4. Click any video to open the watch page.
-5. Dark mode toggle at top-right.
+What's included:
+- server/ : Express API with JWT auth, product and order endpoints
+- client/ : Simple static frontend (index.html) that talks to API
+- .env.example in server/
 
-Notes:
-- Uploaded videos are stored in localStorage state metadata and use object URLs; they only work in the browser that performed the upload and may be removed when you clear browser data or on page reload depending on browser behavior.
-- Sample videos use public sample URLs; if you prefer to host your own MP4 files, edit app.js video's src fields.
+How to run locally:
+1. Install Node.js & npm, Docker (for Mongo) or run a MongoDB server.
+2. Start MongoDB:
+   docker run --name miracle-mongo -p 27017:27017 -d mongo:6
+3. Start server:
+   cd server
+   npm install
+   cp .env.example .env
+   # edit .env and set JWT_SECRET (and STRIPE key if using payments)
+   npm run dev
+4. Open the site in your browser:
+   http://localhost:4000/
 
+Seed products:
+POST http://localhost:4000/api/products/seed
