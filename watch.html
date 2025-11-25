@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MiniTube — Watch</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="brand" onclick="location.href='index.html'">MiniTube</div>
+    <input id="searchInput" placeholder="Search videos..." oninput="doSearch()" />
+    <div class="nav-actions">
+      <button onclick="location.href='index.html'">Home</button>
+    </div>
+  </header>
+
+  <main class="watch-main">
+    <div class="player-area">
+      <video id="player" controls playsinline></video>
+      <h2 id="playerTitle"></h2>
+      <p id="playerMeta"></p>
+      <div id="description" class="desc"></div>
+    </div>
+
+    <aside class="suggestions">
+      <h4>Up next</h4>
+      <div id="suggestList"></div>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    // load video by id in querystring ?id=...
+    const params = new URLSearchParams(location.search);
+    const id = params.get('id');
+    if (!id) {
+      document.getElementById('playerTitle').innerText = 'No video selected';
+    } else {
+      window.onload = () => { loadAndPlay(id); buildSuggestions(id); }
+    }
+  </script>
+</body>
+</html>

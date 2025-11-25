@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MiniTube — Home</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="brand" onclick="goHome()">MiniTube</div>
+    <input id="searchInput" placeholder="Search videos..." oninput="doSearch()" />
+    <div class="nav-actions">
+      <button id="darkToggle" onclick="toggleDark()">🌓</button>
+      <button onclick="openUpload()">⬆ Upload</button>
+      <button id="loginBtn" onclick="openLogin()">Login</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <aside class="sidebar">
+      <nav>
+        <a href="#" onclick="showHome()">Home</a>
+        <a href="#" onclick="showTrending()">Trending</a>
+        <a href="#" onclick="showSubscriptions()">Subscriptions</a>
+        <a href="#" onclick="showLibrary()">Library</a>
+      </nav>
+    </aside>
+
+    <section class="content">
+      <section id="videoGrid" class="videos"></section>
+    </section>
+  </main>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Sign in (mock)</h3>
+      <input id="loginName" placeholder="Your name" />
+      <button onclick="login()">Sign in</button>
+      <button onclick="closeLogin()">Close</button>
+    </div>
+  </div>
+
+  <!-- Upload Modal -->
+  <div id="uploadModal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Upload a video (local only)</h3>
+      <input id="uploadTitle" placeholder="Title" />
+      <input id="uploadFile" type="file" accept="video/*" />
+      <input id="uploadThumb" placeholder="Thumbnail URL (optional)" />
+      <button onclick="uploadVideo()">Upload</button>
+      <button onclick="closeUpload()">Close</button>
+      <p class="small">Uploaded videos are stored locally in your browser and will disappear if you clear site data.</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
